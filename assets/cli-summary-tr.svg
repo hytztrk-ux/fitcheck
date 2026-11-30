@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="855" height="596" viewBox="0 0 855 596">
+<rect width="855" height="596" rx="10" fill="#151a21"/>
+<rect x="1" y="1" width="853" height="594" rx="9" fill="none" stroke="#2a323d" stroke-width="2"/>
+<circle cx="22" cy="20" r="6" fill="#3a424d"/><circle cx="42" cy="20" r="6" fill="#3a424d"/><circle cx="62" cy="20" r="6" fill="#3a424d"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14.5">
+<text y="52" xml:space="preserve"><tspan x="22.0" fill="#8b95a3">$ </tspan><tspan fill="#ffffff" font-weight="700">fitcheck --lang tr</tspan></text>
+<text y="72" xml:space="preserve"><tspan x="22.0" fill="#e8742c" font-weight="700">fitcheck 0.1.0</tspan></text>
+<text y="92" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">RAM </tspan><tspan fill="#d7dce3">  toplam 7,84 GiB, kullanılabilir 7,06 GiB</tspan></text>
+<text y="112" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">CPU </tspan><tspan fill="#d7dce3">  Intel(R) Xeon(R) Processor @ 2.30GHz, 2 çekirdek / 2 iş parçacığı</tspan></text>
+<text y="132" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">GPU </tspan><tspan fill="#d7dce3">  bulunamadı</tspan></text>
+<text y="152" xml:space="preserve"><tspan x="22.0" fill="#8b95a3">Bir modelin kullanabileceği: RAM'de 5,84 GiB (GPU kullanılmıyor). Bağlam: 8192 token.</tspan></text>
+<text y="172" xml:space="preserve"></text>
+<text y="192" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">Bu makine için öneriler</tspan></text>
+<text y="212" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">MODEL</tspan><tspan fill="#d7dce3">                          </tspan><tspan fill="#d7dce3" font-weight="700">NİCEMLEME</tspan><tspan fill="#d7dce3">    </tspan><tspan fill="#d7dce3" font-weight="700">BELLEK</tspan><tspan fill="#d7dce3">  </tspan><tspan fill="#d7dce3" font-weight="700">ÇALIŞTIĞI YER</tspan><tspan fill="#d7dce3">         </tspan><tspan fill="#d7dce3" font-weight="700">OLLAMA</tspan></text>
+<text y="232" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Gemma 3 4B Instruct            Q4_K_M     4,16 GiB  </tspan><tspan fill="#5cc8e0">yalnız CPU</tspan><tspan fill="#d7dce3">            </tspan><tspan fill="#8b95a3">gemma3:4b</tspan></text>
+<text y="252" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Qwen3 4B                       Q4_K_M     4,06 GiB  </tspan><tspan fill="#5cc8e0">yalnız CPU</tspan><tspan fill="#d7dce3">            </tspan><tspan fill="#8b95a3">qwen3:4b</tspan></text>
+<text y="272" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Phi-4 mini Instruct            Q4_K_M     3,83 GiB  </tspan><tspan fill="#5cc8e0">yalnız CPU</tspan><tspan fill="#d7dce3">            </tspan><tspan fill="#8b95a3">phi4-mini:3.8b</tspan></text>
+<text y="292" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Llama 3.2 3B Instruct          Q4_K_M     3,32 GiB  </tspan><tspan fill="#5cc8e0">yalnız CPU</tspan><tspan fill="#d7dce3">            </tspan><tspan fill="#8b95a3">llama3.2:3b</tspan></text>
+<text y="312" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">DeepSeek-R1 Distill Qwen 1.5B  Q4_K_M     1,78 GiB  </tspan><tspan fill="#5cc8e0">yalnız CPU</tspan><tspan fill="#d7dce3">            </tspan><tspan fill="#8b95a3">deepseek-r1:1.5b</tspan></text>
+<text y="332" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Qwen2.5 Coder 7B Instruct      Q4_K_M     5,48 GiB  </tspan><tspan fill="#5cc8e0">yalnız CPU (sınırda)</tspan><tspan fill="#d7dce3">  </tspan><tspan fill="#8b95a3">qwen2.5-coder:7b</tspan></text>
+<text y="352" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Mistral 7B Instruct v0.3       Q2_K       4,21 GiB  </tspan><tspan fill="#5cc8e0">yalnız CPU</tspan><tspan fill="#d7dce3">            </tspan><tspan fill="#8b95a3">mistral:7b</tspan></text>
+<text y="372" xml:space="preserve"></text>
+<text y="392" xml:space="preserve"><tspan x="22.0" fill="#8b95a3">yalnız CPU  RAM'den çalışır; küçük modellerde iş görür, büyüklerde yavaştır.</tspan></text>
+<text y="412" xml:space="preserve"><tspan x="22.0" fill="#8b95a3">sınırda   dayandığı belleğin %90'ından fazlası ya da şu an boş olandan fazlası.</tspan></text>
+<text y="432" xml:space="preserve"><tspan x="22.0" fill="#8b95a3">Q2_K/Q3_K_M  düşük kaliteli nicemleme; yalnızca daha iyisi sığmadığında gösterilir.</tspan></text>
+<text y="452" xml:space="preserve"></text>
+<text y="472" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Katalogdaki 50 modelden 21 tanesi burada çalışır, 29 tanesi çok büyük. Yukarıda: aile ve amaç</tspan></text>
+<text y="492" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">başına bir model.</tspan></text>
+<text y="512" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Hepsini `fitcheck list`, hesabın ayrıntısını `fitcheck why &lt;model&gt;` gösterir.</tspan></text>
+<text y="532" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Bunlar bellek tahminidir, hız değil. Hızı `fitcheck bench --model &lt;ad&gt;` ile ölçün.</tspan></text>
+<text y="552" xml:space="preserve"></text>
+<text y="572" xml:space="preserve"><tspan x="22.0" fill="#8b95a3">ipucu:</tspan><tspan fill="#d7dce3"> GPU bulunamadı. Tahmin CPU'ya göre yapıldı. Bu makinede GPU varsa --vram &lt;GiB&gt; verin.</tspan></text>
+</g></svg>

@@ -1,0 +1,859 @@
+# fitcheck model catalog
+#
+# This file is compiled into the fitcheck binary. It is a snapshot: models
+# released after it was last updated are missing. To add or correct models,
+# put a file with the same layout in your user catalog (see
+# `fitcheck catalog path`) or pass one with `--catalog FILE`. Entries there
+# replace built-in entries with the same `id`, and new ids are added.
+#
+# No file sizes are stored here. Memory needs are computed from the
+# parameter count, the bits per weight of a quantization and the model's
+# attention layout. See docs/reference.md, "How the estimate works".
+
+schema = 1
+updated = "2026-11-30"
+
+# Assumptions used by the estimate. All sizes in GiB (1 GiB = 1024^3 bytes).
+[estimate]
+# Fixed memory the runtime needs besides weights and KV cache: CUDA, ROCm or
+# Metal context, scratch and compute buffers.
+overhead_gib = 0.5
+# Additional overhead that grows with the model: compute buffers, output
+# buffers and allocator slack, as a share of weights + KV cache.
+overhead_fraction = 0.05
+# System memory kept free for the operating system and other programs.
+# The larger of the two values is used.
+os_reserve_gib = 2.0
+os_reserve_fraction = 0.1
+# Video memory kept free per discrete GPU (display output, driver).
+vram_reserve_gib = 0.5
+
+# Quantization levels. `bits` is the effective number of bits per weight of
+# a whole GGUF file, including the tensors that llama.cpp keeps at a higher
+# precision. Q8_0, Q4_0 and F16 follow from their block layout; the K-quant
+# mixes vary a little from model to model and these are typical values.
+#
+# `quality` decides what fitcheck recommends: it picks from "good", "high"
+# and "near-lossless" first, falls back to "ok" and "low" only when none of
+# those fit, and suggests "original" (unquantized) only as a last resort.
+[[quant]]
+name = "Q2_K"
+bits = 3.0
+quality = "low"
+
+[[quant]]
+name = "Q3_K_M"
+bits = 3.9
+quality = "low"
+
+[[quant]]
+name = "MXFP4"
+bits = 4.25
+quality = "good"
+only_listed = true
+
+[[quant]]
+name = "Q4_0"
+bits = 4.5
+quality = "ok"
+
+[[quant]]
+name = "Q4_K_M"
+bits = 4.85
+quality = "good"
+
+[[quant]]
+name = "Q5_K_M"
+bits = 5.7
+quality = "high"
+
+[[quant]]
+name = "Q6_K"
+bits = 6.6
+quality = "high"
+
+[[quant]]
+name = "Q8_0"
+bits = 8.5
+quality = "near-lossless"
+
+[[quant]]
+name = "F16"
+bits = 16.0
+quality = "original"
+
+[[model]]
+id = "llama3.2-1b"
+name = "Llama 3.2 1B Instruct"
+family = "llama"
+vendor = "Meta"
+params_b = 1.24
+context = 131072
+layers = 16
+kv_heads = 8
+head_dim = 64
+license = "Llama 3.2 Community License"
+released = "2024-09"
+tags = ["chat"]
+ollama = "llama3.2:1b"
+
+[[model]]
+id = "llama3.2-3b"
+name = "Llama 3.2 3B Instruct"
+family = "llama"
+vendor = "Meta"
+params_b = 3.21
+context = 131072
+layers = 28
+kv_heads = 8
+head_dim = 128
+license = "Llama 3.2 Community License"
+released = "2024-09"
+tags = ["chat"]
+ollama = "llama3.2:3b"
+
+[[model]]
+id = "llama3.1-8b"
+name = "Llama 3.1 8B Instruct"
+family = "llama"
+vendor = "Meta"
+params_b = 8.03
+context = 131072
+layers = 32
+kv_heads = 8
+head_dim = 128
+license = "Llama 3.1 Community License"
+released = "2024-07"
+tags = ["chat"]
+ollama = "llama3.1:8b"
+
+[[model]]
+id = "llama3.1-70b"
+name = "Llama 3.1 70B Instruct"
+family = "llama"
+vendor = "Meta"
+params_b = 70.6
+context = 131072
+layers = 80
+kv_heads = 8
+head_dim = 128
+license = "Llama 3.1 Community License"
+released = "2024-07"
+tags = ["chat"]
+ollama = "llama3.1:70b"
+
+[[model]]
+id = "llama3.3-70b"
+name = "Llama 3.3 70B Instruct"
+family = "llama"
+vendor = "Meta"
+params_b = 70.6
+context = 131072
+layers = 80
+kv_heads = 8
+head_dim = 128
+license = "Llama 3.3 Community License"
+released = "2024-12"
+tags = ["chat"]
+ollama = "llama3.3:70b"
+
+[[model]]
+id = "llama3.1-405b"
+name = "Llama 3.1 405B Instruct"
+family = "llama"
+vendor = "Meta"
+params_b = 405.9
+context = 131072
+layers = 126
+kv_heads = 8
+head_dim = 128
+license = "Llama 3.1 Community License"
+released = "2024-07"
+tags = ["chat"]
+ollama = "llama3.1:405b"
+
+[[model]]
+id = "llama4-scout"
+name = "Llama 4 Scout 17B-16E Instruct"
+family = "llama"
+vendor = "Meta"
+params_b = 109
+active_params_b = 17
+context = 10485760
+layers = 48
+kv_heads = 8
+head_dim = 128
+license = "Llama 4 Community License"
+released = "2025-04"
+tags = ["chat", "vision", "moe"]
+ollama = "llama4:scout"
+note = "Mixture of experts: all 109B parameters must be in memory, about 17B are used per token. The vision encoder is not counted."
+
+[[model]]
+id = "llama4-maverick"
+name = "Llama 4 Maverick 17B-128E Instruct"
+family = "llama"
+vendor = "Meta"
+params_b = 400
+active_params_b = 17
+context = 1048576
+layers = 48
+kv_heads = 8
+head_dim = 128
+license = "Llama 4 Community License"
+released = "2025-04"
+tags = ["chat", "vision", "moe"]
+ollama = "llama4:maverick"
+note = "Mixture of experts: all 400B parameters must be in memory, about 17B are used per token. The vision encoder is not counted."
+
+[[model]]
+id = "qwen2.5-0.5b"
+name = "Qwen2.5 0.5B Instruct"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 0.49
+context = 32768
+layers = 24
+kv_heads = 2
+head_dim = 64
+license = "Apache-2.0"
+released = "2024-09"
+tags = ["chat"]
+ollama = "qwen2.5:0.5b"
+
+[[model]]
+id = "qwen2.5-1.5b"
+name = "Qwen2.5 1.5B Instruct"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 1.54
+context = 32768
+layers = 28
+kv_heads = 2
+head_dim = 128
+license = "Apache-2.0"
+released = "2024-09"
+tags = ["chat"]
+ollama = "qwen2.5:1.5b"
+
+[[model]]
+id = "qwen2.5-3b"
+name = "Qwen2.5 3B Instruct"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 3.09
+context = 32768
+layers = 36
+kv_heads = 2
+head_dim = 128
+license = "Qwen Research License"
+released = "2024-09"
+tags = ["chat"]
+ollama = "qwen2.5:3b"
+
+[[model]]
+id = "qwen2.5-7b"
+name = "Qwen2.5 7B Instruct"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 7.62
+context = 131072
+layers = 28
+kv_heads = 4
+head_dim = 128
+license = "Apache-2.0"
+released = "2024-09"
+tags = ["chat"]
+ollama = "qwen2.5:7b"
+
+[[model]]
+id = "qwen2.5-14b"
+name = "Qwen2.5 14B Instruct"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 14.7
+context = 131072
+layers = 48
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2024-09"
+tags = ["chat"]
+ollama = "qwen2.5:14b"
+
+[[model]]
+id = "qwen2.5-32b"
+name = "Qwen2.5 32B Instruct"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 32.8
+context = 131072
+layers = 64
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2024-09"
+tags = ["chat"]
+ollama = "qwen2.5:32b"
+
+[[model]]
+id = "qwen2.5-72b"
+name = "Qwen2.5 72B Instruct"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 72.7
+context = 131072
+layers = 80
+kv_heads = 8
+head_dim = 128
+license = "Qwen License"
+released = "2024-09"
+tags = ["chat"]
+ollama = "qwen2.5:72b"
+
+[[model]]
+id = "qwen2.5-coder-7b"
+name = "Qwen2.5 Coder 7B Instruct"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 7.62
+context = 131072
+layers = 28
+kv_heads = 4
+head_dim = 128
+license = "Apache-2.0"
+released = "2024-09"
+tags = ["code"]
+ollama = "qwen2.5-coder:7b"
+
+[[model]]
+id = "qwen2.5-coder-14b"
+name = "Qwen2.5 Coder 14B Instruct"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 14.7
+context = 131072
+layers = 48
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2024-11"
+tags = ["code"]
+ollama = "qwen2.5-coder:14b"
+
+[[model]]
+id = "qwen2.5-coder-32b"
+name = "Qwen2.5 Coder 32B Instruct"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 32.8
+context = 131072
+layers = 64
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2024-11"
+tags = ["code"]
+ollama = "qwen2.5-coder:32b"
+
+[[model]]
+id = "qwen3-0.6b"
+name = "Qwen3 0.6B"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 0.75
+context = 32768
+layers = 28
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2025-04"
+tags = ["chat", "reasoning"]
+ollama = "qwen3:0.6b"
+
+[[model]]
+id = "qwen3-1.7b"
+name = "Qwen3 1.7B"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 2.03
+context = 32768
+layers = 28
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2025-04"
+tags = ["chat", "reasoning"]
+ollama = "qwen3:1.7b"
+
+[[model]]
+id = "qwen3-4b"
+name = "Qwen3 4B"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 4.02
+context = 32768
+layers = 36
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2025-04"
+tags = ["chat", "reasoning"]
+ollama = "qwen3:4b"
+
+[[model]]
+id = "qwen3-8b"
+name = "Qwen3 8B"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 8.19
+context = 32768
+layers = 36
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2025-04"
+tags = ["chat", "reasoning"]
+ollama = "qwen3:8b"
+
+[[model]]
+id = "qwen3-14b"
+name = "Qwen3 14B"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 14.8
+context = 32768
+layers = 40
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2025-04"
+tags = ["chat", "reasoning"]
+ollama = "qwen3:14b"
+
+[[model]]
+id = "qwen3-32b"
+name = "Qwen3 32B"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 32.8
+context = 32768
+layers = 64
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2025-04"
+tags = ["chat", "reasoning"]
+ollama = "qwen3:32b"
+
+[[model]]
+id = "qwen3-30b-a3b"
+name = "Qwen3 30B-A3B"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 30.5
+active_params_b = 3.3
+context = 32768
+layers = 48
+kv_heads = 4
+head_dim = 128
+license = "Apache-2.0"
+released = "2025-04"
+tags = ["chat", "reasoning", "moe"]
+ollama = "qwen3:30b"
+note = "Mixture of experts: all 30.5B parameters must be in memory, about 3.3B are used per token, so it generates text much faster than a dense 30B model."
+
+[[model]]
+id = "qwen3-235b-a22b"
+name = "Qwen3 235B-A22B"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 235
+active_params_b = 22
+context = 32768
+layers = 94
+kv_heads = 4
+head_dim = 128
+license = "Apache-2.0"
+released = "2025-04"
+tags = ["chat", "reasoning", "moe"]
+ollama = "qwen3:235b"
+
+[[model]]
+id = "qwen3-coder-30b-a3b"
+name = "Qwen3 Coder 30B-A3B Instruct"
+family = "qwen"
+vendor = "Alibaba Qwen"
+params_b = 30.5
+active_params_b = 3.3
+context = 262144
+layers = 48
+kv_heads = 4
+head_dim = 128
+license = "Apache-2.0"
+released = "2025-07"
+tags = ["code", "moe"]
+ollama = "qwen3-coder:30b"
+
+[[model]]
+id = "gemma2-2b"
+name = "Gemma 2 2B Instruct"
+family = "gemma"
+vendor = "Google"
+params_b = 2.61
+context = 8192
+layers = 26
+kv_heads = 4
+head_dim = 256
+license = "Gemma Terms of Use"
+released = "2024-07"
+tags = ["chat"]
+ollama = "gemma2:2b"
+
+[[model]]
+id = "gemma2-9b"
+name = "Gemma 2 9B Instruct"
+family = "gemma"
+vendor = "Google"
+params_b = 9.24
+context = 8192
+layers = 42
+kv_heads = 8
+head_dim = 256
+license = "Gemma Terms of Use"
+released = "2024-06"
+tags = ["chat"]
+ollama = "gemma2:9b"
+
+[[model]]
+id = "gemma2-27b"
+name = "Gemma 2 27B Instruct"
+family = "gemma"
+vendor = "Google"
+params_b = 27.2
+context = 8192
+layers = 46
+kv_heads = 16
+head_dim = 128
+license = "Gemma Terms of Use"
+released = "2024-06"
+tags = ["chat"]
+ollama = "gemma2:27b"
+
+[[model]]
+id = "gemma3-1b"
+name = "Gemma 3 1B Instruct"
+family = "gemma"
+vendor = "Google"
+params_b = 1.0
+context = 32768
+layers = 26
+kv_heads = 1
+head_dim = 256
+license = "Gemma Terms of Use"
+released = "2025-03"
+tags = ["chat"]
+ollama = "gemma3:1b"
+note = "Most layers use a sliding attention window, which runtimes can exploit to shrink the KV cache; this estimate assumes full attention in every layer, so it is on the safe side."
+
+[[model]]
+id = "gemma3-4b"
+name = "Gemma 3 4B Instruct"
+family = "gemma"
+vendor = "Google"
+params_b = 4.3
+context = 131072
+layers = 34
+kv_heads = 4
+head_dim = 256
+license = "Gemma Terms of Use"
+released = "2025-03"
+tags = ["chat", "vision"]
+ollama = "gemma3:4b"
+note = "Most layers use a sliding attention window, which runtimes can exploit to shrink the KV cache; this estimate assumes full attention in every layer, so it is on the safe side."
+
+[[model]]
+id = "gemma3-12b"
+name = "Gemma 3 12B Instruct"
+family = "gemma"
+vendor = "Google"
+params_b = 12.2
+context = 131072
+layers = 48
+kv_heads = 8
+head_dim = 256
+license = "Gemma Terms of Use"
+released = "2025-03"
+tags = ["chat", "vision"]
+ollama = "gemma3:12b"
+note = "Most layers use a sliding attention window, which runtimes can exploit to shrink the KV cache; this estimate assumes full attention in every layer, so it is on the safe side."
+
+[[model]]
+id = "gemma3-27b"
+name = "Gemma 3 27B Instruct"
+family = "gemma"
+vendor = "Google"
+params_b = 27.4
+context = 131072
+layers = 62
+kv_heads = 16
+head_dim = 128
+license = "Gemma Terms of Use"
+released = "2025-03"
+tags = ["chat", "vision"]
+ollama = "gemma3:27b"
+note = "Most layers use a sliding attention window, which runtimes can exploit to shrink the KV cache; this estimate assumes full attention in every layer, so it is on the safe side."
+
+[[model]]
+id = "mistral-7b"
+name = "Mistral 7B Instruct v0.3"
+family = "mistral"
+vendor = "Mistral AI"
+params_b = 7.25
+context = 32768
+layers = 32
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2024-05"
+tags = ["chat"]
+ollama = "mistral:7b"
+
+[[model]]
+id = "mistral-nemo-12b"
+name = "Mistral Nemo 12B Instruct"
+family = "mistral"
+vendor = "Mistral AI"
+params_b = 12.2
+context = 131072
+layers = 40
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2024-07"
+tags = ["chat"]
+ollama = "mistral-nemo:12b"
+
+[[model]]
+id = "mistral-small3.2-24b"
+name = "Mistral Small 3.2 24B Instruct"
+family = "mistral"
+vendor = "Mistral AI"
+params_b = 23.6
+context = 131072
+layers = 40
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2025-06"
+tags = ["chat", "vision"]
+ollama = "mistral-small3.2:24b"
+
+[[model]]
+id = "mixtral-8x7b"
+name = "Mixtral 8x7B Instruct"
+family = "mistral"
+vendor = "Mistral AI"
+params_b = 46.7
+active_params_b = 12.9
+context = 32768
+layers = 32
+kv_heads = 8
+head_dim = 128
+license = "Apache-2.0"
+released = "2023-12"
+tags = ["chat", "moe"]
+ollama = "mixtral:8x7b"
+
+[[model]]
+id = "phi3.5-mini"
+name = "Phi-3.5 mini Instruct"
+family = "phi"
+vendor = "Microsoft"
+params_b = 3.82
+context = 131072
+layers = 32
+kv_heads = 32
+head_dim = 96
+license = "MIT"
+released = "2024-08"
+tags = ["chat"]
+ollama = "phi3.5:3.8b"
+
+[[model]]
+id = "phi4-mini"
+name = "Phi-4 mini Instruct"
+family = "phi"
+vendor = "Microsoft"
+params_b = 3.84
+context = 131072
+layers = 32
+kv_heads = 8
+head_dim = 128
+license = "MIT"
+released = "2025-02"
+tags = ["chat"]
+ollama = "phi4-mini:3.8b"
+
+[[model]]
+id = "phi4-14b"
+name = "Phi-4 14B"
+family = "phi"
+vendor = "Microsoft"
+params_b = 14.7
+context = 16384
+layers = 40
+kv_heads = 10
+head_dim = 128
+license = "MIT"
+released = "2024-12"
+tags = ["chat"]
+ollama = "phi4:14b"
+
+[[model]]
+id = "deepseek-r1-1.5b"
+name = "DeepSeek-R1 Distill Qwen 1.5B"
+family = "deepseek"
+vendor = "DeepSeek"
+params_b = 1.78
+context = 131072
+layers = 28
+kv_heads = 2
+head_dim = 128
+license = "MIT"
+released = "2025-01"
+tags = ["reasoning"]
+ollama = "deepseek-r1:1.5b"
+note = "Distilled from DeepSeek-R1 onto a Qwen2.5 base; it writes out its reasoning before answering, so answers take more tokens."
+
+[[model]]
+id = "deepseek-r1-7b"
+name = "DeepSeek-R1 Distill Qwen 7B"
+family = "deepseek"
+vendor = "DeepSeek"
+params_b = 7.62
+context = 131072
+layers = 28
+kv_heads = 4
+head_dim = 128
+license = "MIT"
+released = "2025-01"
+tags = ["reasoning"]
+ollama = "deepseek-r1:7b"
+note = "Distilled from DeepSeek-R1 onto a Qwen2.5 base; it writes out its reasoning before answering, so answers take more tokens."
+
+[[model]]
+id = "deepseek-r1-8b"
+name = "DeepSeek-R1 Distill Llama 8B"
+family = "deepseek"
+vendor = "DeepSeek"
+params_b = 8.03
+context = 131072
+layers = 32
+kv_heads = 8
+head_dim = 128
+license = "MIT"
+released = "2025-01"
+tags = ["reasoning"]
+ollama = "deepseek-r1:8b"
+note = "Distilled from DeepSeek-R1 onto a Llama 3.1 base; it writes out its reasoning before answering, so answers take more tokens."
+
+[[model]]
+id = "deepseek-r1-14b"
+name = "DeepSeek-R1 Distill Qwen 14B"
+family = "deepseek"
+vendor = "DeepSeek"
+params_b = 14.8
+context = 131072
+layers = 48
+kv_heads = 8
+head_dim = 128
+license = "MIT"
+released = "2025-01"
+tags = ["reasoning"]
+ollama = "deepseek-r1:14b"
+note = "Distilled from DeepSeek-R1 onto a Qwen2.5 base; it writes out its reasoning before answering, so answers take more tokens."
+
+[[model]]
+id = "deepseek-r1-32b"
+name = "DeepSeek-R1 Distill Qwen 32B"
+family = "deepseek"
+vendor = "DeepSeek"
+params_b = 32.8
+context = 131072
+layers = 64
+kv_heads = 8
+head_dim = 128
+license = "MIT"
+released = "2025-01"
+tags = ["reasoning"]
+ollama = "deepseek-r1:32b"
+note = "Distilled from DeepSeek-R1 onto a Qwen2.5 base; it writes out its reasoning before answering, so answers take more tokens."
+
+[[model]]
+id = "deepseek-r1-70b"
+name = "DeepSeek-R1 Distill Llama 70B"
+family = "deepseek"
+vendor = "DeepSeek"
+params_b = 70.6
+context = 131072
+layers = 80
+kv_heads = 8
+head_dim = 128
+license = "MIT"
+released = "2025-01"
+tags = ["reasoning"]
+ollama = "deepseek-r1:70b"
+note = "Distilled from DeepSeek-R1 onto a Llama 3.3 base; it writes out its reasoning before answering, so answers take more tokens."
+
+[[model]]
+id = "deepseek-r1-671b"
+name = "DeepSeek-R1 671B"
+family = "deepseek"
+vendor = "DeepSeek"
+params_b = 671
+active_params_b = 37
+context = 131072
+layers = 61
+kv_values_per_layer = 576
+license = "MIT"
+released = "2025-01"
+tags = ["reasoning", "moe"]
+ollama = "deepseek-r1:671b"
+note = "Mixture of experts with multi-head latent attention. The KV estimate assumes a runtime that stores the compressed latent cache (576 values per layer and token); runtimes without that support need far more."
+
+[[model]]
+id = "gpt-oss-20b"
+name = "gpt-oss 20B"
+family = "gpt-oss"
+vendor = "OpenAI"
+params_b = 20.9
+active_params_b = 3.6
+context = 131072
+layers = 24
+kv_heads = 8
+head_dim = 64
+license = "Apache-2.0"
+released = "2025-08"
+tags = ["chat", "reasoning", "moe"]
+ollama = "gpt-oss:20b"
+quants = ["MXFP4", "Q8_0", "F16"]
+note = "Published with the expert weights in MXFP4 and the rest in BF16, so real MXFP4 files are somewhat larger than the 4.25-bit estimate. Further quantization saves little."
+
+[[model]]
+id = "gpt-oss-120b"
+name = "gpt-oss 120B"
+family = "gpt-oss"
+vendor = "OpenAI"
+params_b = 116.8
+active_params_b = 5.1
+context = 131072
+layers = 36
+kv_heads = 8
+head_dim = 64
+license = "Apache-2.0"
+released = "2025-08"
+tags = ["chat", "reasoning", "moe"]
+ollama = "gpt-oss:120b"
+quants = ["MXFP4", "Q8_0", "F16"]
+note = "Published with the expert weights in MXFP4 and the rest in BF16, so real MXFP4 files are somewhat larger than the 4.25-bit estimate. Further quantization saves little."

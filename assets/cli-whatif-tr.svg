@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="847" height="556" viewBox="0 0 847 556">
+<rect width="847" height="556" rx="10" fill="#151a21"/>
+<rect x="1" y="1" width="845" height="554" rx="9" fill="none" stroke="#2a323d" stroke-width="2"/>
+<circle cx="22" cy="20" r="6" fill="#3a424d"/><circle cx="42" cy="20" r="6" fill="#3a424d"/><circle cx="62" cy="20" r="6" fill="#3a424d"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14.5">
+<text y="52" xml:space="preserve"><tspan x="22.0" fill="#8b95a3">$ </tspan><tspan fill="#ffffff" font-weight="700">fitcheck --ram 32 --vram 12 --lang tr</tspan></text>
+<text y="72" xml:space="preserve"><tspan x="22.0" fill="#e8742c" font-weight="700">fitcheck 0.1.0</tspan></text>
+<text y="92" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">RAM </tspan><tspan fill="#d7dce3">  32,0 GiB (--ram ile verildi)</tspan></text>
+<text y="112" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">CPU </tspan><tspan fill="#d7dce3">  Intel(R) Xeon(R) Processor @ 2.30GHz, 2 çekirdek / 2 iş parçacığı</tspan></text>
+<text y="132" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">GPU </tspan><tspan fill="#d7dce3">  12,0 GiB (--vram ile verildi)</tspan></text>
+<text y="152" xml:space="preserve"><tspan x="22.0" fill="#8b95a3">Bir modelin kullanabileceği: GPU'da 11,5 GiB, RAM'de 28,8 GiB. Bağlam: 8192 token.</tspan></text>
+<text y="172" xml:space="preserve"></text>
+<text y="192" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">Bu makine için öneriler</tspan></text>
+<text y="212" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">MODEL</tspan><tspan fill="#d7dce3">                         </tspan><tspan fill="#d7dce3" font-weight="700">NİCEMLEME</tspan><tspan fill="#d7dce3">    </tspan><tspan fill="#d7dce3" font-weight="700">BELLEK</tspan><tspan fill="#d7dce3">  </tspan><tspan fill="#d7dce3" font-weight="700">ÇALIŞTIĞI YER</tspan><tspan fill="#d7dce3">      </tspan><tspan fill="#d7dce3" font-weight="700">OLLAMA</tspan></text>
+<text y="232" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Mistral Nemo 12B Instruct     Q5_K_M     10,3 GiB  </tspan><tspan fill="#3ccf7a">GPU</tspan><tspan fill="#d7dce3">                </tspan><tspan fill="#8b95a3">mistral-nemo:12b</tspan></text>
+<text y="252" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Gemma 2 9B Instruct           Q5_K_M     9,69 GiB  </tspan><tspan fill="#3ccf7a">GPU</tspan><tspan fill="#d7dce3">                </tspan><tspan fill="#8b95a3">gemma2:9b</tspan></text>
+<text y="272" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Qwen3 8B                      Q8_0       10,2 GiB  </tspan><tspan fill="#3ccf7a">GPU</tspan><tspan fill="#d7dce3">                </tspan><tspan fill="#8b95a3">qwen3:8b</tspan></text>
+<text y="292" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">DeepSeek-R1 Distill Llama 8B  Q8_0       9,89 GiB  </tspan><tspan fill="#3ccf7a">GPU</tspan><tspan fill="#d7dce3">                </tspan><tspan fill="#8b95a3">deepseek-r1:8b</tspan></text>
+<text y="312" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Llama 3.1 8B Instruct         Q8_0       9,89 GiB  </tspan><tspan fill="#3ccf7a">GPU</tspan><tspan fill="#d7dce3">                </tspan><tspan fill="#8b95a3">llama3.1:8b</tspan></text>
+<text y="332" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Qwen2.5 Coder 7B Instruct     Q8_0       8,88 GiB  </tspan><tspan fill="#3ccf7a">GPU</tspan><tspan fill="#d7dce3">                </tspan><tspan fill="#8b95a3">qwen2.5-coder:7b</tspan></text>
+<text y="352" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Phi-4 mini Instruct           Q8_0       5,54 GiB  </tspan><tspan fill="#3ccf7a">GPU</tspan><tspan fill="#d7dce3">                </tspan><tspan fill="#8b95a3">phi4-mini:3.8b</tspan></text>
+<text y="372" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">gpt-oss 20B                   MXFP4      11,8 GiB  </tspan><tspan fill="#f0a92e">kısmi, %98 GPU'da</tspan><tspan fill="#d7dce3">  </tspan><tspan fill="#8b95a3">gpt-oss:20b</tspan></text>
+<text y="392" xml:space="preserve"></text>
+<text y="412" xml:space="preserve"><tspan x="22.0" fill="#8b95a3">GPU       video belleğine sığar; en hızlı çalıştığı durum.</tspan></text>
+<text y="432" xml:space="preserve"><tspan x="22.0" fill="#8b95a3">kısmi     GPU ile RAM arasında bölünür; çalışır ama yalnız GPU'dakinden yavaştır.</tspan></text>
+<text y="452" xml:space="preserve"></text>
+<text y="472" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Katalogdaki 50 modelden 44 tanesi burada çalışır, 6 tanesi çok büyük. Yukarıda: aile ve amaç</tspan></text>
+<text y="492" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">başına bir model.</tspan></text>
+<text y="512" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Hepsini `fitcheck list`, hesabın ayrıntısını `fitcheck why &lt;model&gt;` gösterir.</tspan></text>
+<text y="532" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Bunlar bellek tahminidir, hız değil. Hızı `fitcheck bench --model &lt;ad&gt;` ile ölçün.</tspan></text>
+</g></svg>

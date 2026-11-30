@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="882" height="636" viewBox="0 0 882 636">
+<rect width="882" height="636" rx="10" fill="#151a21"/>
+<rect x="1" y="1" width="880" height="634" rx="9" fill="none" stroke="#2a323d" stroke-width="2"/>
+<circle cx="22" cy="20" r="6" fill="#3a424d"/><circle cx="42" cy="20" r="6" fill="#3a424d"/><circle cx="62" cy="20" r="6" fill="#3a424d"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14.5">
+<text y="52" xml:space="preserve"><tspan x="22.0" fill="#8b95a3">$ </tspan><tspan fill="#ffffff" font-weight="700">fitcheck why llama3.1:8b --ram 16 --vram 8 --lang tr</tspan></text>
+<text y="72" xml:space="preserve"><tspan x="22.0" fill="#e8742c" font-weight="700">Llama 3.1 8B Instruct</tspan><tspan fill="#d7dce3"> </tspan><tspan fill="#8b95a3">(llama3.1-8b)</tspan></text>
+<text y="92" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">  8,03B parametre · 32 katman · 8 KV başlığı × 128 · en fazla 131072 token bağlam</tspan></text>
+<text y="112" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">  Lisans: Llama 3.1 Community License · yayın 2024-07 · Ollama: llama3.1:8b</tspan></text>
+<text y="132" xml:space="preserve"></text>
+<text y="152" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">Q4_K_M ile bellek (ağırlık başına 4,85 bit), 8192 bağlam, f16 KV önbelleği</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">  ağırlıklar    8,03 × 10⁹ × 4,85 / 8                         =  4,53 GiB</tspan></text>
+<text y="192" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">  KV önbelleği  32 katman × 2048 değer × 8192 token × 2 bayt  =  1,00 GiB</tspan></text>
+<text y="212" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">  ek yük        0,50 GiB + %5 × (4,53 + 1,00) GiB             =  0,78 GiB</tspan></text>
+<text y="232" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">  </tspan><tspan fill="#d7dce3" font-weight="700">toplam</tspan><tspan fill="#d7dce3">                                                      = </tspan><tspan fill="#d7dce3" font-weight="700"> 6,31 GiB</tspan></text>
+<text y="252" xml:space="preserve"></text>
+<text y="272" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">Bu makine</tspan></text>
+<text y="292" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">  GPU bütçesi: 8,00 GiB − 0,50 GiB pay = 7,50 GiB</tspan></text>
+<text y="312" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">  RAM bütçesi: 16,0 GiB − 2,00 GiB pay = 14,0 GiB</tspan></text>
+<text y="332" xml:space="preserve"><tspan x="22.0" fill="#3ccf7a">→ GPU'da çalışır: 7,50 GiB içinden 6,31 GiB gerekiyor.</tspan></text>
+<text y="352" xml:space="preserve"></text>
+<text y="372" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">Tüm nicemleme seviyeleri</tspan></text>
+<text y="392" xml:space="preserve"><tspan x="22.0" fill="#d7dce3" font-weight="700">NİCEMLEME</tspan><tspan fill="#d7dce3">    </tspan><tspan fill="#d7dce3" font-weight="700">BİT</tspan><tspan fill="#d7dce3">  </tspan><tspan fill="#d7dce3" font-weight="700">KALİTE</tspan><tspan fill="#d7dce3">           </tspan><tspan fill="#d7dce3" font-weight="700">AĞIRLIKLAR</tspan><tspan fill="#d7dce3">        </tspan><tspan fill="#d7dce3" font-weight="700">KV</tspan><tspan fill="#d7dce3">    </tspan><tspan fill="#d7dce3" font-weight="700">TOPLAM</tspan><tspan fill="#d7dce3">  </tspan><tspan fill="#d7dce3" font-weight="700">ÇALIŞTIĞI YER</tspan></text>
+<text y="412" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Q2_K        3,00  </tspan><tspan fill="#8b95a3">düşük</tspan><tspan fill="#d7dce3">              2,80 GiB  1,00 GiB  4,49 GiB  </tspan><tspan fill="#3ccf7a">GPU</tspan></text>
+<text y="432" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Q3_K_M      3,90  </tspan><tspan fill="#8b95a3">düşük</tspan><tspan fill="#d7dce3">              3,65 GiB  1,00 GiB  5,38 GiB  </tspan><tspan fill="#3ccf7a">GPU</tspan></text>
+<text y="452" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Q4_0        4,50  </tspan><tspan fill="#8b95a3">orta</tspan><tspan fill="#d7dce3">               4,21 GiB  1,00 GiB  5,97 GiB  </tspan><tspan fill="#3ccf7a">GPU</tspan></text>
+<text y="472" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Q4_K_M      4,85  </tspan><tspan fill="#8b95a3">iyi</tspan><tspan fill="#d7dce3">                4,53 GiB  1,00 GiB  6,31 GiB  </tspan><tspan fill="#3ccf7a">GPU</tspan><tspan fill="#d7dce3">                </tspan><tspan fill="#e8742c" font-weight="700">← önerilen</tspan></text>
+<text y="492" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Q5_K_M      5,70  </tspan><tspan fill="#8b95a3">yüksek</tspan><tspan fill="#d7dce3">             5,33 GiB  1,00 GiB  7,14 GiB  </tspan><tspan fill="#3ccf7a">GPU (sınırda)</tspan></text>
+<text y="512" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Q6_K        6,60  </tspan><tspan fill="#8b95a3">yüksek</tspan><tspan fill="#d7dce3">             6,17 GiB  1,00 GiB  8,03 GiB  </tspan><tspan fill="#f0a92e">kısmi, %91 GPU'da</tspan></text>
+<text y="532" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Q8_0        8,50  </tspan><tspan fill="#8b95a3">kayıpsıza yakın</tspan><tspan fill="#d7dce3">    7,95 GiB  1,00 GiB  9,89 GiB  </tspan><tspan fill="#f0a92e">kısmi, %70 GPU'da</tspan></text>
+<text y="552" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">F16        16,00  </tspan><tspan fill="#8b95a3">orijinal</tspan><tspan fill="#d7dce3">           15,0 GiB  1,00 GiB  17,3 GiB  </tspan><tspan fill="#f0a92e">kısmi, %35 GPU'da</tspan></text>
+<text y="572" xml:space="preserve"></text>
+<text y="592" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">Üretilen her token için yaklaşık 4,53 GiB ağırlık okunur; hız kabaca bellek bant genişliği ÷</tspan></text>
+<text y="612" xml:space="preserve"><tspan x="22.0" fill="#d7dce3">4,53 GiB ile sınırlıdır. fitcheck bant genişliğinizi bilmez; gerçek hızı `fitcheck bench` ölçer.</tspan></text>
+</g></svg>

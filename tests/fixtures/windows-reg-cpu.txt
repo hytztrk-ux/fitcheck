@@ -1,0 +1,3 @@
+HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\CentralProcessor\0
+    ProcessorNameString    REG_SZ    AMD Ryzen 7 5800X 8-Core Processor             
+

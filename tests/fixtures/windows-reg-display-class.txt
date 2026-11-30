@@ -1,0 +1,36 @@
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}
+    Class    REG_SZ    Display
+    ClassDesc    REG_SZ    @%SystemRoot%\System32\Display.dll,-1001
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000
+    DriverDesc    REG_SZ    NVIDIA GeForce RTX 3060
+    ProviderName    REG_SZ    NVIDIA
+    DriverVersion    REG_SZ    32.0.15.6094
+    HardwareInformation.AdapterString    REG_BINARY    4E00560049004400490041000000
+    HardwareInformation.qwMemorySize    REG_QWORD    0x300000000
+    HardwareInformation.MemorySize    REG_BINARY    00000080
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000\Settings
+    DriverDesc    REG_SZ    should be ignored
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0001
+    DriverDesc    REG_SZ    AMD Radeon RX 7800 XT
+    ProviderName    REG_SZ    Advanced Micro Devices, Inc.
+    HardwareInformation.qwMemorySize    REG_QWORD    0x400000000
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0002
+    DriverDesc    REG_SZ    Intel(R) UHD Graphics 770
+    ProviderName    REG_SZ    Intel Corporation
+    HardwareInformation.qwMemorySize    REG_QWORD    0x8000000
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0003
+    DriverDesc    REG_SZ    Microsoft Basic Display Adapter
+    ProviderName    REG_SZ    Microsoft
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0004
+    DriverDesc    REG_SZ    Radeon (TM) RX 580 Series
+    HardwareInformation.MemorySize    REG_DWORD    0x80000000
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\Configuration
+    Something    REG_SZ    x

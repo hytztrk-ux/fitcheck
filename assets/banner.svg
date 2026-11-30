@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">fitcheck</title>
+  <desc id="d">Which local AI models will run on this machine? Memory estimates you can check, speed you can measure.</desc>
+  <rect x="0" y="0" width="1200" height="300" rx="22" fill="#11161d"/>
+  <rect x="1.5" y="1.5" width="1197" height="297" rx="21" fill="none" stroke="#2a323d" stroke-width="3"/>
+
+  <g transform="translate(78 70)">
+    <circle cx="80" cy="80" r="80" fill="#e8742c"/>
+    <!-- A memory chip with a check mark. -->
+    <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="40" y="50" width="80" height="60" rx="8"/>
+      <path d="M54 50v-14M80 50v-14M106 50v-14M54 110v14M80 110v14M106 110v14"/>
+      <path d="M60 81l13 13 27-27"/>
+    </g>
+  </g>
+
+  <text x="296" y="148" fill="#f1f4f8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-1.5">fitcheck</text>
+  <text x="300" y="196" fill="#a3adba" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="26">Which local AI models will run on this machine?</text>
+  <text x="300" y="232" fill="#a3adba" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="26">Memory you can check, speed you can measure.</text>
+
+  <!-- Memory bars: fits, partly fits, does not fit. -->
+  <g transform="translate(900 96)">
+    <rect x="0" y="0" width="206" height="22" rx="5" fill="#1d2530"/>
+    <rect x="0" y="0" width="118" height="22" rx="5" fill="#3ccf7a"/>
+    <rect x="0" y="40" width="206" height="22" rx="5" fill="#1d2530"/>
+    <rect x="0" y="40" width="190" height="22" rx="5" fill="#f0a92e"/>
+    <rect x="0" y="80" width="206" height="22" rx="5" fill="#1d2530"/>
+    <rect x="0" y="80" width="206" height="22" rx="5" fill="#ff6b5e"/>
+    <rect x="206" y="78" width="38" height="26" rx="5" fill="#ff6b5e" fill-opacity="0.45"/>
+  </g>
+</svg>
